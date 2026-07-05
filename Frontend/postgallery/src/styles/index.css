@@ -1,0 +1,241 @@
+/* ========================================================================
+   DARKROOM — a photo journal
+   Design language: a corkboard in a home darkroom. Deep, mossy near-black
+   walls; prints on warm bone paper; a brass pin at every corner; captions
+   in a hand-set italic like grease-pencil notes on a contact sheet.
+   ======================================================================== */
+
+:root {
+  /* — palette — */
+  --ink: #141f1a;          /* wall behind the corkboard */
+  --ink-soft: #1b2b23;     /* panels on the wall */
+  --ink-line: #2a3b32;     /* hairlines on dark surfaces */
+  --bone: #f1ead9;         /* print paper */
+  --bone-shadow: #d9cdb2;  /* paper in shade */
+  --charcoal: #211d16;     /* ink on paper */
+  --charcoal-soft: #55503f;/* secondary ink on paper */
+  --brass: #b98a4e;        /* pins, accents, primary action */
+  --brass-deep: #93692f;   /* pressed / hover */
+  --sage: #8a9a80;         /* secondary accent, tags */
+  --rust: #a3503c;         /* errors, destructive */
+  --cream-text: #ece4d3;   /* text on dark */
+  --cream-text-dim: #a9b3ab;
+
+  /* — type — */
+  --font-display: 'Fraunces', 'Iowan Old Style', serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-paper: 3px;
+  --shadow-print: 0 1px 2px rgba(0,0,0,0.4), 0 12px 24px -8px rgba(0,0,0,0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--cream-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(185,138,78,0.06), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+a { color: inherit; }
+
+button { font-family: inherit; }
+
+::selection { background: var(--brass); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- layout shell ---------- */
+
+.shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- navbar ---------- */
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.nav-mark {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream-text);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.nav-mark .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+  display: inline-block;
+  transform: translateY(-4px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream-text-dim);
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--cream-text);
+}
+
+.nav-link.active {
+  color: var(--brass);
+  border-bottom-color: var(--brass);
+}
+
+/* ---------- generic page header ---------- */
+
+.page-head {
+  padding: 56px 0 40px;
+}
+
+.page-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 14px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--cream-text);
+}
+
+.page-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sage);
+}
+
+.page-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cream-text-dim);
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--brass);
+  color: #1a1408;
+  font-weight: 500;
+}
+
+.btn-primary:hover:not(:disabled) { background: var(--brass-deep); }
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--ink-line);
+  color: var(--cream-text-dim);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brass);
+  color: var(--cream-text);
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  margin-top: auto;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--ink-line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: var(--cream-text-dim);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .shell { padding: 0 20px; }
+  .nav { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 0 20px; }
+  .foot { flex-direction: column; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

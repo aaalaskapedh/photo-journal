@@ -1,0 +1,103 @@
+.polaroid {
+  position: relative;
+  background: var(--bone);
+  padding: 14px 14px 18px;
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-print);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  margin: 0;
+  break-inside: avoid;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.35), 0 24px 40px -12px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+
+.polaroid-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e5bd83, var(--brass) 55%, var(--brass-deep) 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+
+.polaroid-frame {
+  position: relative;
+  overflow: hidden;
+  background: #0e1310;
+  aspect-ratio: 1 / 1;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.06) saturate(1.03);
+}
+
+.polaroid-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.polaroid-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--charcoal);
+  margin: 14px 4px 4px;
+  word-break: break-word;
+}
+
+.polaroid-time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+  margin: 0 4px;
+}
+
+/* --- the "developing" moment: a fresh print fades up out of white,
+   like a photo pulled early from the tray --- */
+.polaroid-developing .polaroid-frame img {
+  animation: develop-image 1.8s ease forwards;
+}
+
+.polaroid-developing .polaroid-wash {
+  animation: develop-wash 1.8s ease forwards;
+}
+
+.polaroid-developing {
+  animation: develop-drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes develop-wash {
+  0% { opacity: 1; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes develop-image {
+  0% { opacity: 0; filter: sepia(0.06) saturate(1.03) contrast(0.7) brightness(1.4); }
+  100% { opacity: 1; filter: sepia(0.06) saturate(1.03) contrast(1) brightness(1); }
+}
+
+@keyframes develop-drop {
+  from { opacity: 0; transform: rotate(var(--tilt, 0deg)) translateY(-10px) scale(0.97); }
+  to { opacity: 1; transform: rotate(var(--tilt, 0deg)) translateY(0) scale(1); }
+}
