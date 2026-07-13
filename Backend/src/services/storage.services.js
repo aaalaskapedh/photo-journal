@@ -1,8 +1,9 @@
 const ImageKit = require("@imagekit/nodejs");
+require("dotenv").config()
 
 const imagekit = new ImageKit({
 
-    privateKey: "private_QgKKjHsOY+ult8qgORz7Po3tZ9o="
+    privateKey:  process.env.IMAGEKIT_PRIVATE_KEY
 
 })
 

@@ -1,10 +1,11 @@
 const mongoose = require('mongoose');
+require("dotenv").config()
 
 async function connectDB() {
 
     try {
 
-        await mongoose.connect('mongodb+srv://hncsdev_db_user:PNvpCd8xk18eQQFq@gallerycluster.a9xtgn0.mongodb.net/gallerydb')
+        await mongoose.connect(process.env.MONGODB_URI )
         console.log('Connected to MongoDB');
 
     }
