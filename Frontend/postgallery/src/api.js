@@ -2,7 +2,7 @@
 // In dev, Vite proxies these paths to http://localhost:3000 — see vite.config.js.
 // In production, point BASE_URL at wherever the backend is deployed, or leave
 // it empty if the frontend is served from the same origin as the API.
-const BASE_URL = '';
+const BASE_URL = 'https://classic-photo-journal.onrender.com';
 
 export async function fetchPosts() {
   const res = await fetch(`${BASE_URL}/gallery`);
