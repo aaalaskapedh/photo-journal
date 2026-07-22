@@ -1,8 +1,10 @@
+import axios from 'axios';
 import { useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PolaroidCard from '../components/PolaroidCard.jsx';
-import { uploadPost } from '../api.js';
 import './upload.css';
+
+const BASE_URL = 'https://classic-photo-journal.onrender.com';
 
 export default function Upload() {
   const [file, setFile] = useState(null);
@@ -33,7 +35,7 @@ export default function Upload() {
     handleFile(e.dataTransfer.files?.[0]);
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     if (!file) {
       setStatus('error');
@@ -42,14 +44,21 @@ export default function Upload() {
     }
     setStatus('submitting');
     setErrorMsg('');
-    try {
-      await uploadPost({ file, caption });
-      setStatus('done');
-      setTimeout(() => navigate('/gallery'), 900);
-    } catch (err) {
-      setStatus('error');
-      setErrorMsg(err.message || 'The print didn\u2019t take. Try again.');
-    }
+
+    const formData = new FormData();
+    formData.append('img', file);
+    formData.append('caption', caption);
+
+    axios.post(`${BASE_URL}/upload`, formData)
+      .then((response) => {
+        setStatus('done');
+        setTimeout(() => navigate('/gallery'), 900);
+      })
+      .catch((error) => {
+        console.error('Error uploading post:', error);
+        setStatus('error');
+        setErrorMsg(error.message || 'The print didn\u2019t take. Try again.');
+      });
   };
 
   const reset = () => {

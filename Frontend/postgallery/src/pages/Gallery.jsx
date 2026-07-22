@@ -1,8 +1,10 @@
+import axios from 'axios';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PolaroidCard from '../components/PolaroidCard.jsx';
-import { fetchPosts } from '../api.js';
 import './gallery.css';
+
+const BASE_URL = 'https://classic-photo-journal.onrender.com';
 
 // Deterministic pseudo-random tilt per card so the board looks hand-pinned
 // but doesn't re-shuffle on every render.
@@ -26,19 +28,16 @@ export default function Gallery() {
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    let cancelled = false;
-    fetchPosts()
-      .then((data) => {
-        if (cancelled) return;
-        setPosts(data);
+    axios.get(`${BASE_URL}/gallery`)
+      .then((response) => {
+        setPosts(response.data.posts ?? []);
         setStatus('ready');
       })
-      .catch((err) => {
-        if (cancelled) return;
-        setErrorMsg(err.message || 'The corkboard wouldn\u2019t load.');
+      .catch((error) => {
+        console.error('Error fetching posts:', error);
+        setErrorMsg(error.message || 'The corkboard wouldn\u2019t load.');
         setStatus('error');
       });
-    return () => { cancelled = true; };
   }, []);
 
   const count = posts.length;
